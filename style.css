@@ -1,0 +1,209 @@
+* {
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
+}
+
+
+:root{
+    /*Background Colors*/
+    --bg-primary-color: #080808;
+    --bg-fill-color: #ffffff;
+    --bg--color: #ffe202;
+    
+    /*Text Colors*/
+    --text-primary-color: #fff;
+    --text-secondary-color: #333333;
+    
+    /*spacing variables*/
+    --space-xs : 4px;
+    --space-sm : 8px;
+    --space-md : 16px;
+    --space-lg : 24px;
+    --space-xl : 32px;
+    --space-2xl : 40px;
+    --space-3xl : 48px;
+
+    /*Border Colors*/
+    --border-primary-color: #333333;
+    
+    
+    /*Border Radius*/
+    --border-radius-xs : 4px;
+    --border-radius-sm : 8px;
+    --border-radius-md : 12px;
+    --border-radius-lg : 16px;
+    --border-radius-xl : 20px;
+    --border-radius-2xl : 24px;
+    
+}
+
+html,
+body{
+    height: 100%;
+    width: 100%;
+}
+
+body {
+    background-color: var(--bg-fill-color);
+    color: var(--text-secondary-color);
+}
+
+html{
+    background-color: var(--bg-primary-color);
+    color: var(--text-primary-color);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+ }
+
+ main,section{
+    width: 100%;
+    height: 100%;
+ }
+
+ .btn{
+    padding: var(--space-sm) var(--space-md);
+    border: none;
+    border-radius: var(--border-radius-sm);
+    background-color: white;
+    color: var(--text-secondary-color);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn:hover{
+    transform: scale(1.1);
+}
+
+ section{
+    padding: var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--border-radius-lg)
+ }
+section .infos{
+    width:100%; /*as big as parent element*/
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    background-color: #f5f5f5;
+    border: 1px solid #d8d8d8;
+    border-radius: var(--border-radius-sm);
+    padding: var(--space-sm);
+}
+
+.info{
+    padding: var(--space-sm) var(--space-md);
+    border: 1px solid var(--border-primary-color);
+    border-radius: var(--border-radius-sm);
+    background-color: #ffffff;
+}
+
+.toggle-btn{
+    position: relative;
+    width: 56px;
+    height: 30px;
+}
+
+.toggle-btn input{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.toggle-btn .slider{
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    border: 1px solid var(--border-primary-color);
+    background-color: #1a1a1a;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.toggle-btn .slider::before{
+    content: '';
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    left: 3px;
+    top: 3px;
+    border-radius: 50%;
+    background-color: var(--bg-fill-color);
+    transition: transform 0.2s ease;
+}
+
+.toggle-btn input:checked + .slider{
+    background-color: #3a7dff;
+}
+
+.toggle-btn input:checked + .slider::before{
+    transform: translateX(26px);
+}
+
+.board{
+    border: 1px solid var(--border-primary-color); 
+    flex-grow: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(50px,1fr));/*auto-fill: as many columns as possible, minmax: minimum size of 30px and maximum size of 1fr (fraction of available space)*/
+    grid-template-rows: repeat(auto-fill, minmax(50px,1fr));
+}
+
+.block{
+    /*width: 30px;
+    height: 30px;*/
+    border: 1px solid var(--border-primary-color);
+    border-radius: 50%;
+}
+
+.fill{
+    background-color: var(--bg--color);
+}
+
+.food{
+    background-color: red;
+}
+
+.modal{
+    width: 100vw;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    backdrop-filter: blur(4px);
+    background-color: #3333336c;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal .start-game,
+.modal .game-over{
+display: flex;
+flex-direction: column;
+gap: var(--space-lg);
+align-items: center;
+}
+
+.modal .game-over{
+    display: none;
+}
+
+.dark-mode {
+    background-color: #121212;
+    color: white;
+}
+
+.dark-mode .infos {
+    background-color: #1a1a1a;
+    border-color: #3f3f3f;
+}
+
+.dark-mode .info {
+    background-color: #242424;
+    border-color: #5a5a5a;
+    color: #ffffff;
+}
